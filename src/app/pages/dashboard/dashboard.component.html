@@ -1,0 +1,14 @@
+<h4>Selecciona el ticker de la compañía:</h4>
+<mat-form-field>
+  <input matInput placeholder="Filtrar compañías" [(ngModel)]="filterValue" (ngModelChange)="applyFilter()">
+</mat-form-field>
+<mat-form-field>
+  <mat-select #sel placeholder="Selecciona compañía" (selectionChange)="onTickerChange($event)">
+    <mat-option *ngFor="let item of filteredList" [value]="item">
+      {{item}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+<pre>Has seleccionado: {{selectedValue}}</pre>
+
+<div [chart]="stock"></div>
